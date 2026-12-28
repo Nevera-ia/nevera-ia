@@ -1,0 +1,41 @@
+# Secrets et clés API
+.env
+.env.*
+
+# Environnement Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Données personnelles et mémoire Nevera
+app/data/
+
+# Sauvegardes
+backup_trinity_*/
+*-backup-*/
+*.backup
+*.streaming-backup
+
+# Fichiers temporaires
+*.tmp
+*.log
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Anciennes sauvegardes de code
+*.bak
+*.backup
+*.streaming-backup
+*.vision-backup
+*_backup.*
+
+# Fichiers parasites à la racine
+/1
+/findstr
+/list[[]str]
+/powershell
+/str
+/{

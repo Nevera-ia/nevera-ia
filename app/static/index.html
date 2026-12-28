@@ -1,0 +1,185 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070b14">
+    <title>Nevera.ia — Intelligence artificielle</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span class="mark">N</span>
+            <b>nevera<span>.ia</span></b>
+        </div>
+
+        <button id="new-chat" class="new-chat">
+            <span>＋</span> Nouvelle discussion
+        </button>
+
+        <div class="history-heading">VOS DISCUSSIONS</div>
+        <div id="conversation-list" class="conversation-list"></div>
+
+<div class="memory-section">
+    <div class="history-heading">MÉMOIRE DE NEVERA</div>
+
+    <button id="open-memory" class="new-chat memory-button">
+        <span>✧</span> Mes souvenirs
+    </button>
+</div>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            Nevera.ia · Espace personnel
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="mobile-brand">
+                <span class="mark">N</span>
+                Nevera<span>.ia</span>
+            </div>
+
+            <div class="topbar-status">
+                <span class="status-dot"></span>
+                Assistant intelligent
+            </div>
+        </header>
+
+        <section class="intro" id="intro">
+            <div class="intro-symbol">N</div>
+
+            <p class="eyebrow">BIENVENUE SUR NEVERA</p>
+
+            <h1>Que puis-je faire<br>pour <em>vous aider ?</em></h1>
+
+            <p class="intro-description">
+                Explorez vos idées, posez vos questions et construisez vos projets avec Nevera.
+            </p>
+
+            <div class="suggestions">
+                <button type="button" data-prompt="Explique-moi comment fonctionne une intelligence artificielle.">
+                    <span class="suggestion-icon">✳</span>
+                    <span>Comprendre l'IA</span>
+                    <span class="suggestion-arrow">↗</span>
+                </button>
+
+                <button type="button" data-prompt="Aide-moi à structurer une nouvelle idée de projet.">
+                    <span class="suggestion-icon">◇</span>
+                    <span>Développer une idée</span>
+                    <span class="suggestion-arrow">↗</span>
+                </button>
+
+                <button type="button" data-prompt="Écris un petit programme Python et explique-le.">
+                    <span class="suggestion-icon">⌘</span>
+                    <span>Coder avec Nevera</span>
+                    <span class="suggestion-arrow">↗</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="chat" class="chat" aria-live="polite"></section>
+
+<section id="memory-panel" class="memory-panel" hidden>
+    <div class="memory-header">
+        <div>
+            <p class="eyebrow">PERSONNALISATION</p>
+            <h2>La mémoire de Nevera</h2>
+            <p>Les informations que tu as choisi de conserver.</p>
+        </div>
+        <button id="close-memory" type="button">×</button>
+    </div>
+<p id="memory-status" class="memory-status">Vérification du statut...</p>
+    <div id="memory-list" class="memory-list"></div>
+<div class="memory-settings">
+    <p>Préférences de confidentialité</p>
+
+    <button id="change-memory-consent" type="button">
+        Modifier mon choix de mémoire
+    </button>
+</div>
+
+    <p class="memory-note">
+        Tu peux supprimer un souvenir à tout moment.
+    </p>
+</section>
+
+        <form id="form">
+<input
+    type="file"
+    id="image-input"
+    accept="image/png,image/jpeg,image/webp"
+    hidden
+>
+
+<div id="image-preview" class="image-preview" hidden>
+    <img id="preview-image" alt="Aperçu de l'image">
+    <button type="button" id="remove-image" aria-label="Retirer l'image">×</button>
+</div>
+
+<button
+    type="button"
+    id="attach-image"
+    class="attach-image"
+    aria-label="Joindre une image"
+    title="Joindre une image"
+>＋</button>
+            <textarea
+                id="message"
+                rows="1"
+                placeholder="Écrivez votre message à Nevera..."
+                
+            ></textarea>
+
+            <div class="composer-bottom">
+                <span class="composer-hint">Nevera.ia</span>
+                <input type="hidden" id="provider" value="ollama">
+                <button class="send" type="submit" aria-label="Envoyer">↑</button>
+            </div>
+        </form>
+
+        <footer>
+            Nevera.ia · Une intelligence à votre écoute
+        </footer>
+
+    </main>
+</div>
+<div id="consent-overlay" class="consent-overlay" hidden>
+    <div class="consent-card">
+        <div class="consent-logo">N</div>
+
+        <p class="eyebrow">CONFIDENTIALITÉ</p>
+
+        <h2>Votre mémoire, votre choix</h2>
+
+        <p class="consent-description">
+            Souhaitez-vous autoriser Nevera à conserver certaines
+            informations utiles de vos conversations pour mieux
+            vous accompagner lors de vos prochaines discussions ?
+        </p>
+
+        <div class="consent-actions">
+            <button id="consent-accept" type="button">
+                Autoriser la mémoire
+            </button>
+
+            <button id="consent-refuse" type="button">
+                Ne pas autoriser
+            </button>
+        </div>
+
+        <p class="consent-footer">
+            Vous pourrez modifier votre choix à tout moment.
+        </p>
+    </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
