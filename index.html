@@ -1,0 +1,766 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nevera.ia — Votre intelligence artificielle</title>
+
+<style>
+:root {
+    --turquoise: #2DB3A8;
+    --turquoise-dark: #249D94;
+    --sidebar: #F3F4F4;
+    --white: #FFFFFF;
+    --text: #252525;
+    --muted: #858B8A;
+    --border: #E3ECEA;
+    --soft: #F8FAF9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: #FFFFFF;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, textarea {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+    padding: 10px;
+    gap: 10px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 248px;
+    min-width: 248px;
+    background: var(--sidebar);
+    border: 1px solid #E8EBEA;
+    border-radius: 21px;
+    padding: 23px 15px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 650;
+    letter-spacing: -1.6px;
+    margin: 2px 8px 34px;
+    color: #242928;
+}
+
+.logo span {
+    color: var(--turquoise);
+}
+
+.new-chat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid rgba(45,179,168,.38);
+    border-radius: 12px;
+    background: rgba(255,255,255,.82);
+    color: #303635;
+    font-size: 13px;
+    font-weight: 550;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, box-shadow .2s, transform .2s;
+}
+
+.new-chat:hover {
+    background: white;
+    border-color: var(--turquoise);
+    box-shadow: 0 3px 12px rgba(45,179,168,.09);
+    transform: translateY(-1px);
+}
+
+.new-chat-icon {
+    font-size: 19px;
+    font-weight: 300;
+    color: var(--turquoise);
+    line-height: 1;
+}
+
+.section-title {
+    margin: 29px 10px 12px;
+    font-size: 10px;
+    color: #969D9B;
+    font-weight: 650;
+    letter-spacing: 1.1px;
+}
+
+.history {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+}
+
+.history-item {
+    padding: 10px 11px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    color: #626866;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-item:hover,
+.history-item.active {
+    background: rgba(255,255,255,.85);
+    color: #262C2A;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.profile {
+    border-top: 1px solid #E0E4E2;
+    padding: 15px 5px 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: var(--turquoise);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.profile-name {
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.profile-status {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+/* ESPACE PRINCIPAL */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    background: white;
+    border: 1px solid #E9EFED;
+    border-radius: 21px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.topbar {
+    height: 61px;
+    min-height: 61px;
+    padding: 0 26px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border-bottom: 1px solid #F0F2F1;
+}
+
+.top-status {
+    font-size: 11px;
+    color: #929997;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--turquoise);
+}
+
+/* ACCUEIL */
+
+.content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 55px 24px 20px;
+}
+
+.welcome {
+    width: 100%;
+    max-width: 730px;
+    text-align: center;
+    margin: auto 0;
+    padding-bottom: 20px;
+}
+
+.hero-title {
+    font-size: clamp(27px, 4vw, 39px);
+    font-weight: 620;
+    letter-spacing: -1.8px;
+    line-height: 1.45;
+    margin-bottom: 13px;
+    color: #252A29;
+}
+
+.word-window {
+    display: inline-flex;
+    height: 1.45em;
+    overflow: hidden;
+    vertical-align: bottom;
+    color: var(--turquoise);
+    text-align: left;
+}
+
+.word-track {
+    display: flex;
+    flex-direction: column;
+    animation: wordRoll 12s cubic-bezier(.65, 0, .35, 1) infinite;
+    will-change: transform;
+}
+
+.word-track span {
+    height: 1.45em;
+    line-height: 1.45em;
+    flex-shrink: 0;
+}
+
+@keyframes wordRoll {
+    0%, 17% { transform: translateY(0); }
+    22%, 39% { transform: translateY(-1.45em); }
+    44%, 61% { transform: translateY(-2.90em); }
+    66%, 83% { transform: translateY(-4.35em); }
+    88%, 100% { transform: translateY(-5.80em); }
+}
+
+.welcome p {
+    color: #858D8A;
+    font-size: 14px;
+    line-height: 1.8;
+    font-weight: 400;
+}
+
+/* SUGGESTIONS */
+
+.suggestions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
+    margin-top: 36px;
+    text-align: left;
+}
+
+.suggestion {
+    padding: 16px 17px;
+    border: 1px solid #E8EEEC;
+    border-radius: 15px;
+    background: white;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, box-shadow .2s, transform .2s;
+}
+
+.suggestion:hover {
+    border-color: rgba(45,179,168,.65);
+    background: #FBFEFD;
+    box-shadow: 0 4px 15px rgba(45,179,168,.07);
+    transform: translateY(-2px);
+}
+
+.suggestion strong {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 620;
+    color: #343A38;
+    margin-bottom: 6px;
+}
+
+.suggestion small {
+    color: #929A97;
+    font-size: 11.5px;
+    line-height: 1.5;
+}
+
+/* MESSAGES */
+
+.messages {
+    width: 100%;
+    max-width: 750px;
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+    margin: 0 auto;
+}
+
+.message {
+    max-width: 85%;
+    padding: 14px 17px;
+    border-radius: 15px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.message.user {
+    align-self: flex-end;
+    background: #F3F5F4;
+    border: 1px solid #E8EEEC;
+}
+
+.message.assistant {
+    align-self: flex-start;
+    background: white;
+}
+
+/* BARRE DE SAISIE FINE */
+
+.input-area {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto 20px;
+    padding: 0 20px;
+}
+
+.input-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(45,179,168,.55);
+    border-radius: 17px;
+    padding: 8px 10px;
+    background: white;
+    box-shadow: 0 2px 10px rgba(45,179,168,.035);
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.input-box:focus-within {
+    border-color: var(--turquoise);
+    box-shadow: 0 3px 13px rgba(45,179,168,.09);
+}
+
+textarea {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    border: none;
+    outline: none;
+    resize: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 22px;
+    max-height: 110px;
+    color: var(--text);
+    padding: 3px 0;
+}
+
+textarea::placeholder {
+    color: #A0A8A5;
+}
+
+.input-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    margin-top: 0;
+}
+
+.attach {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: #F3F5F4;
+    cursor: pointer;
+    color: #626A67;
+    font-size: 19px;
+    font-weight: 300;
+    transition: background .2s, color .2s;
+}
+
+.attach:hover {
+    background: #E9F5F2;
+    color: var(--turquoise-dark);
+}
+
+.send {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: var(--turquoise);
+    color: white;
+    font-size: 18px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background .2s, transform .2s, box-shadow .2s;
+}
+
+.send:hover {
+    background: var(--turquoise-dark);
+    transform: scale(1.05);
+    box-shadow: 0 3px 9px rgba(45,179,168,.22);
+}
+
+.send:active {
+    transform: scale(.95);
+}
+
+.disclaimer {
+    text-align: center;
+    font-size: 10px;
+    color: #A3AAA7;
+    margin-top: 9px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .app {
+        padding: 5px;
+        gap: 5px;
+    }
+
+    .sidebar {
+        width: 59px;
+        min-width: 59px;
+        padding: 15px 6px;
+        border-radius: 16px;
+    }
+
+    .logo {
+        font-size: 0;
+        margin: 5px 0 25px;
+        text-align: center;
+    }
+
+    .logo span {
+        font-size: 17px;
+    }
+
+    .new-chat {
+        justify-content: center;
+        padding: 11px 3px;
+        font-size: 0;
+    }
+
+    .new-chat-icon {
+        font-size: 20px;
+    }
+
+    .section-title,
+    .history,
+    .profile-name,
+    .profile-status {
+        display: none;
+    }
+
+    .profile {
+        justify-content: center;
+        padding-top: 12px;
+    }
+
+    .avatar {
+        width: 31px;
+        height: 31px;
+    }
+
+    .main {
+        border-radius: 16px;
+    }
+
+    .topbar {
+        padding: 0 14px;
+        height: 54px;
+        min-height: 54px;
+    }
+
+    .top-status {
+        font-size: 9px;
+    }
+
+    .content {
+        padding: 35px 12px 15px;
+    }
+
+    .welcome {
+        margin: auto 0;
+    }
+
+    .hero-title {
+        font-size: clamp(23px, 6vw, 31px);
+        letter-spacing: -1.2px;
+    }
+
+    .welcome p {
+        font-size: 12px;
+    }
+
+    .suggestions {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-top: 26px;
+    }
+
+    .suggestion {
+        padding: 13px;
+    }
+
+    .input-area {
+        padding: 0 10px;
+        margin-bottom: 12px;
+    }
+
+    .input-box {
+        padding: 7px 8px;
+        border-radius: 15px;
+    }
+
+    .message {
+        max-width: 94%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .word-track {
+        animation: none;
+    }
+
+    *, *::before, *::after {
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="logo">Nevera<span>.ia</span></div>
+
+        <button class="new-chat" onclick="newChat()">
+            <span class="new-chat-icon">＋</span>
+            Nouvelle discussion
+        </button>
+
+        <div class="section-title">RÉCENT</div>
+
+        <div class="history" id="history">
+            <div class="history-item active">Bienvenue sur Nevera</div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">N</div>
+                <div>
+                    <div class="profile-name">Nevera.ia</div>
+                    <div class="profile-status">Intelligence artificielle</div>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div class="top-status">
+                <span class="status-dot"></span>
+                Interface de démonstration
+            </div>
+        </header>
+
+        <section class="content" id="content">
+
+            <div class="welcome" id="welcome">
+
+                <h1 class="hero-title">
+                    Que souhaitez-vous
+                    <span class="word-window">
+                        <span class="word-track">
+                            <span>Découvrir</span>
+                            <span>Apprendre</span>
+                            <span>Fabriquer</span>
+                            <span>Explorer</span>
+                            <span>Découvrir</span>
+                        </span>
+                    </span>
+                    ?
+                </h1>
+
+                <p>
+                    Votre espace intelligent pour réfléchir,
+                    créer, analyser et découvrir.
+                </p>
+
+                <div class="suggestions">
+
+                    <div class="suggestion"
+                         onclick="useSuggestion('Aide-moi à développer une idée')">
+                        <strong>✦ Développer une idée</strong>
+                        <small>Transformer une idée en projet concret</small>
+                    </div>
+
+                    <div class="suggestion"
+                         onclick="useSuggestion('Analyse ce document en détail')">
+                        <strong>▤ Analyser un document</strong>
+                        <small>Comprendre et synthétiser des informations</small>
+                    </div>
+
+                    <div class="suggestion"
+                         onclick="useSuggestion('Explique-moi un sujet complexe')">
+                        <strong>◈ Comprendre un sujet</strong>
+                        <small>Obtenir des explications détaillées</small>
+                    </div>
+
+                    <div class="suggestion"
+                         onclick="useSuggestion('Aide-moi à écrire un texte')">
+                        <strong>✎ Créer du contenu</strong>
+                        <small>Rédiger, structurer et améliorer</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="messages" id="messages"></div>
+
+        </section>
+
+        <div class="input-area">
+
+            <div class="input-box">
+
+                <textarea
+                    id="prompt"
+                    rows="1"
+                    placeholder="Posez votre question à Nevera..."
+                ></textarea>
+
+                <div class="input-actions">
+
+                    <button class="attach"
+                            type="button"
+                            aria-label="Joindre un fichier">
+                        ＋
+                    </button>
+
+                    <button class="send"
+                            type="button"
+                            onclick="sendMessage()"
+                            aria-label="Envoyer">
+                        ↑
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="disclaimer">
+                Nevera.ia peut parfois produire des informations inexactes.
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+const promptInput = document.getElementById("prompt");
+const messages = document.getElementById("messages");
+const welcome = document.getElementById("welcome");
+const content = document.getElementById("content");
+
+function sendMessage() {
+    const value = promptInput.value.trim();
+
+    if (!value) return;
+
+    welcome.style.display = "none";
+
+    const bubble = document.createElement("div");
+    bubble.className = "message user";
+    bubble.textContent = value;
+
+    messages.appendChild(bubble);
+
+    promptInput.value = "";
+    promptInput.style.height = "auto";
+
+    content.scrollTop = content.scrollHeight;
+
+    // Connexion à l'API Nevera à intégrer ensuite.
+}
+
+function useSuggestion(value) {
+    promptInput.value = value;
+    promptInput.focus();
+}
+
+function newChat() {
+    messages.innerHTML = "";
+    welcome.style.display = "block";
+    promptInput.value = "";
+    promptInput.style.height = "auto";
+    promptInput.focus();
+}
+
+promptInput.addEventListener("input", () => {
+    promptInput.style.height = "auto";
+    promptInput.style.height =
+        Math.min(promptInput.scrollHeight, 110) + "px";
+});
+
+promptInput.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
+    }
+});
+</script>
+
+</body>
+</html>
